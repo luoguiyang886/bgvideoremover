@@ -27,6 +27,7 @@ jobs:
           rm -rf dist && mkdir dist
           unzip -q bgvideoremover-site.zip -d dist
           touch dist/.nojekyll
+          cp indexnow-key.txt dist/$(cat indexnow-key.txt).txt
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
