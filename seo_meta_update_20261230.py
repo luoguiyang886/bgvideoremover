@@ -29,3 +29,16 @@ for rel, pairs in updates.items():
             raise SystemExit(f"Missing expected meta in {rel}: {old[:60]}")
     path.write_text(text, encoding="utf-8")
     print(f"Updated {rel}")
+
+sitemap = root / "sitemap.xml"
+if sitemap.exists():
+    sm = sitemap.read_text(encoding="utf-8")
+    for loc in ("https://bgvideoremover.com/", "https://bgvideoremover.com/green-screen-remover/"):
+        old = f"<loc>{loc}</loc><lastmod>2026-12-27</lastmod>"
+        new = f"<loc>{loc}</loc><lastmod>2026-12-30</lastmod>"
+        if old in sm:
+            sm = sm.replace(old, new)
+        elif new not in sm:
+            raise SystemExit(f"Missing expected sitemap entry: {loc}")
+    sitemap.write_text(sm, encoding="utf-8")
+    print("Updated sitemap.xml lastmod for changed pages")
